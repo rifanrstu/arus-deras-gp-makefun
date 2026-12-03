@@ -83,12 +83,12 @@ function decorateTrack(segments) {
     const seg = segments[n];
     // Palms lean over the right-hand cliff side, rocks and buoys dot the
     // sea side; spacing varies so the coast never looks stamped out.
-    if (n % 7 === 3) seg.scenery.push({ kind: 'palm', side: 1, offset: 2.6 + (n % 3) * 0.5, lean: 0.2 });
-    if (n % 11 === 5) seg.scenery.push({ kind: 'palm', side: 1, offset: 3.6, lean: -0.12 });
-    if (n % 9 === 4) seg.scenery.push({ kind: 'rock', side: -1, offset: 2.8 + (n % 4) * 0.4 });
-    if (n % 13 === 6) seg.scenery.push({ kind: 'buoy', side: -1, offset: 4.4 });
-    if (n % 17 === 8) seg.scenery.push({ kind: 'banner', side: 1, offset: 2.2 });
-    if (n % 19 === 9) seg.scenery.push({ kind: 'hut', side: 1, offset: 4.8 });
+    if (n % 7 === 3) seg.scenery.push({ kind: 'palm', side: 1, offset: 2.05 + (n % 3) * 0.4, lean: 0.2 });
+    if (n % 11 === 5) seg.scenery.push({ kind: 'palm', side: 1, offset: 2.9, lean: -0.12 });
+    if (n % 9 === 4) seg.scenery.push({ kind: 'rock', side: -1, offset: 2.4 + (n % 4) * 0.4 });
+    if (n % 13 === 6) seg.scenery.push({ kind: 'buoy', side: -1, offset: 3.6 });
+    if (n % 17 === 8) seg.scenery.push({ kind: 'banner', side: 1, offset: 2.1 });
+    if (n % 19 === 9) seg.scenery.push({ kind: 'hut', side: 1, offset: 4.0 });
     if (seg.isCheckpoint) seg.scenery.push({ kind: 'gate', side: 0, offset: 0 });
     if (seg.isStart) seg.scenery.push({ kind: 'gantry', side: 0, offset: 0 });
   }

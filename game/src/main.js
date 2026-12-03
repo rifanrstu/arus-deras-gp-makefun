@@ -7,8 +7,8 @@
 import { buildTrack, buildMinimapOutline, SEGMENT_LENGTH, trackLengthOf } from './track.js';
 import {
   CAMERA_DEPTH, CAMERA_HEIGHT, DRAW_DISTANCE, ROAD_WIDTH,
-  drawCar, drawGantry, drawSceneryItem, drawSegment, drawSkyAndCoast,
-  fogFactor, project,
+  drawCar, drawFinishConfetti, drawGantry, drawSceneryItem, drawSegment,
+  drawSkyAndCoast, fogFactor, project,
 } from './render.js';
 import { Race, PLAYER_PALETTE } from './race.js';
 import { Input } from './input.js';
@@ -141,6 +141,7 @@ function frame(timestamp) {
   }
 
   renderRaceScene(timestamp);
+  if (shotKind === 'finish' || race.state === 'finished') drawFinishConfetti(ctx, WIDTH, HEIGHT);
   if (race.state !== 'title') drawHud(ctx, WIDTH, HEIGHT, race, minimap);
   if (race.state === 'title' && !shotKind) drawTitleScreen(ctx, WIDTH, HEIGHT);
   if (race.state === 'countdown') drawCountdown(ctx, WIDTH, HEIGHT, race);

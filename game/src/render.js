@@ -56,14 +56,25 @@ export function drawSkyAndCoast(ctx, width, height, horizonY, playerSegmentIndex
   glow.addColorStop(1, 'rgba(255,140,66,0)');
   ctx.fillStyle = glow;
   ctx.fillRect(sunX - sunR * 3.4, 0, sunR * 6.8, horizonY + 1);
-  ctx.fillStyle = '#ffd98a';
+  ctx.fillStyle = '#ffcf6e';
   ctx.beginPath();
   ctx.arc(sunX, sunY, sunR, 0, Math.PI * 2);
   ctx.fill();
   ctx.fillStyle = '#ffb347';
   ctx.beginPath();
-  ctx.arc(sunX, sunY, sunR * 0.78, 0, Math.PI * 2);
+  ctx.arc(sunX, sunY + sunR * 0.34, sunR * 0.82, 0, Math.PI * 2);
   ctx.fill();
+
+  // Thin cloud streaks lit by the sunset, stretched across the sky.
+  ctx.fillStyle = 'rgba(255,170,140,0.35)';
+  for (let i = 0; i < 4; i++) {
+    const cy = horizonY * (0.16 + i * 0.15);
+    const cw = width * (0.16 + (i % 2) * 0.09);
+    const cx = width * (0.08 + i * 0.22);
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, cw, height * 0.012, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
 
   // Distant island silhouettes on the sea horizon.
   ctx.fillStyle = 'rgba(45,27,78,0.75)';
@@ -91,8 +102,8 @@ export function drawSkyAndCoast(ctx, width, height, horizonY, playerSegmentIndex
   ctx.closePath();
   ctx.fill();
 
-  // Sea band left, sand and cliff ground right of the horizon line; the
-  // road pass paints the verge per segment over both.
+  // Sea band left; on the right a layered headland falls to the water —
+  // dark plum ridge behind, warm cliff face in front — never a flat block.
   const shimmer = 0.5 + 0.5 * Math.sin(timeMs / 700 + playerSegmentIndex * 0.05);
   const sea = ctx.createLinearGradient(0, horizonY, 0, height);
   sea.addColorStop(0, SEA_LIGHT);
@@ -101,8 +112,21 @@ export function drawSkyAndCoast(ctx, width, height, horizonY, playerSegmentIndex
   ctx.fillRect(0, horizonY, width / 2, height - horizonY);
   ctx.fillStyle = `rgba(255,205,120,${0.10 + shimmer * 0.08})`;
   ctx.fillRect(0, horizonY + 2, width / 2, 3);
-  ctx.fillStyle = CLIFF;
+  const land = ctx.createLinearGradient(0, horizonY, 0, height);
+  land.addColorStop(0, '#7a4636');
+  land.addColorStop(0.25, CLIFF);
+  land.addColorStop(1, '#5d3a24');
+  ctx.fillStyle = land;
   ctx.fillRect(width / 2, horizonY, width / 2, height - horizonY);
+  ctx.fillStyle = 'rgba(45,27,78,0.55)';
+  ctx.beginPath();
+  ctx.moveTo(width / 2, horizonY + height * 0.10);
+  ctx.lineTo(width * 0.66, horizonY + height * 0.015);
+  ctx.lineTo(width * 0.82, horizonY + height * 0.07);
+  ctx.lineTo(width, horizonY + height * 0.02);
+  ctx.lineTo(width, horizonY + height * 0.10);
+  ctx.closePath();
+  ctx.fill();
   ctx.fillStyle = SAND;
   ctx.fillRect(width / 2, horizonY, width / 2, 4);
 }
@@ -163,7 +187,7 @@ function drawCheckeredBand(ctx, p1, p2) {
 }
 
 export function drawSceneryItem(ctx, item, screenX, screenY, scale, width) {
-  const size = scale * width * 0.62;
+  const size = scale * width * 1.05;
   if (size < 2) return;
   if (item.kind === 'palm') drawPalm(ctx, screenX, screenY, size, item.lean);
   else if (item.kind === 'rock') drawRock(ctx, screenX, screenY, size);
@@ -244,15 +268,48 @@ function drawBuoy(ctx, x, y, size) {
 }
 
 function drawBanner(ctx, x, y, size) {
+  // A trackside billboard carrying the grand prix name — the marker that
+  // makes this coast recognisable as Arus Deras and no other race.
+  const boardW = size * 1.9;
+  const boardH = size * 0.52;
+  const boardY = y - size * 1.28;
   ctx.fillStyle = '#26303c';
-  ctx.fillRect(x - size * 0.03, y - size * 0.9, size * 0.06, size * 0.9);
-  ctx.fillStyle = '#ff7847';
-  ctx.beginPath();
-  ctx.moveTo(x, y - size * 0.9);
-  ctx.lineTo(x + size * 0.66, y - size * 0.76);
-  ctx.lineTo(x, y - size * 0.6);
-  ctx.closePath();
-  ctx.fill();
+  ctx.fillRect(x - boardW * 0.32, boardY + boardH, size * 0.07, size * 1.28 - boardH);
+  ctx.fillRect(x + boardW * 0.25, boardY + boardH, size * 0.07, size * 1.28 - boardH);
+  ctx.fillStyle = '#2d1b4e';
+  ctx.fillRect(x - boardW / 2, boardY, boardW, boardH);
+  ctx.strokeStyle = '#ffd23e';
+  ctx.lineWidth = Math.max(1.5, size * 0.035);
+  ctx.strokeRect(x - boardW / 2, boardY, boardW, boardH);
+  if (boardW > 70) {
+    ctx.fillStyle = '#ffd23e';
+    ctx.font = `900 ${Math.round(boardH * 0.42)}px system-ui, sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('ARUS DERAS GP', x, boardY + boardH * 0.52);
+  }
+}
+
+// Deterministic confetti for the finish: bright paper scraps scattered
+// over the top of the frame, placed by a fixed seed pattern so a
+// screenshot always catches the same celebration.
+export function drawFinishConfetti(ctx, width, height) {
+  const colors = ['#ffd23e', '#ff5a3c', '#7be0a3', '#5cb3d9', '#ff96b3', '#f5f2ea'];
+  const scatter = (seed) => {
+    const v = Math.sin(seed * 12.9898) * 43758.5453;
+    return v - Math.floor(v);
+  };
+  for (let i = 0; i < 110; i++) {
+    const px = scatter(i + 1) * width;
+    const py = scatter(i + 101) * height * 0.58;
+    const s = 6 + (i % 4) * 3;
+    ctx.save();
+    ctx.translate(px, py);
+    ctx.rotate((i * 0.7) % Math.PI);
+    ctx.fillStyle = colors[i % colors.length];
+    ctx.fillRect(-s / 2, -s / 4, s, s / 2);
+    ctx.restore();
+  }
 }
 
 function drawHut(ctx, x, y, size) {

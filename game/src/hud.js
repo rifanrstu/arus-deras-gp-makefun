@@ -27,9 +27,9 @@ export function drawHud(ctx, width, height, race, minimap) {
   const player = race.player;
 
   // Lap + position, top left.
-  panel(ctx, 18, 16, 218, 108);
-  label(ctx, `LAP ${Math.min(player.lap, TOTAL_LAPS)}/${TOTAL_LAPS}`, 36, 26, 40, '#ffffff');
-  label(ctx, `POS ${race.currentStanding()}/6`, 36, 74, 30, '#ffd23e');
+  panel(ctx, 18, 16, 238, 118);
+  label(ctx, `LAP ${Math.min(player.lap, TOTAL_LAPS)}/${TOTAL_LAPS}`, 36, 25, 47, '#ffffff');
+  label(ctx, `POS ${race.currentStanding()}/6`, 36, 80, 36, '#ffd23e');
 
   // Lap times, top right.
   panel(ctx, width - 252, 16, 234, 108);
@@ -38,10 +38,10 @@ export function drawHud(ctx, width, height, race, minimap) {
   label(ctx, `LAST ${formatTime(player.lastLap)}`, width - 234, 92, 20, '#cfc4e8', 'left', 600);
 
   // Speed, bottom right: the biggest number on the screen.
-  panel(ctx, width - 252, height - 138, 234, 120);
-  label(ctx, String(race.speedKmh()), width - 128, height - 132, 74, '#ffffff', 'right');
-  label(ctx, 'km/h', width - 36, height - 84, 24, '#ffd23e', 'right');
-  label(ctx, player.offRoad ? 'OFF ROAD!' : player.drifting !== 0 ? 'DRIFT!' : 'SPEED', width - 36, height - 46, 19, player.offRoad ? '#ff6b5e' : '#cfc4e8', 'right', 700);
+  panel(ctx, width - 300, height - 152, 282, 134);
+  label(ctx, String(race.speedKmh()), width - 128, height - 146, 84, '#ffffff', 'right');
+  label(ctx, 'km/h', width - 34, height - 84, 26, '#ffd23e', 'right');
+  label(ctx, player.offRoad ? 'OFF ROAD!' : player.drifting !== 0 ? 'DRIFT!' : 'SPEED', width - 34, height - 44, 20, player.offRoad ? '#ff6b5e' : '#cfc4e8', 'right', 700);
 
   drawMinimap(ctx, 18, height - 168, 196, 150, race, minimap);
   drawSectorPips(ctx, 18, height - 200, race);

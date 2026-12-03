@@ -14,13 +14,13 @@ const OFFROAD_LIMIT = MAX_SPEED / 4.2;
 const CENTRIFUGAL = 0.315;
 const CAR_LENGTH = SEGMENT_LENGTH * 2.1;
 
-export const PLAYER_PALETTE = { main: '#ff5a3c', light: '#ff9a5c', dark: '#b02a1e', accent: '#ffd23e' };
+export const PLAYER_PALETTE = { main: '#ff4a24', light: '#ff8a4d', dark: '#a8240f', accent: '#ffd23e' };
 export const RIVAL_DEFS = [
-  { name: 'BIMA', plate: 'BMA', palette: { main: '#2e7ea6', light: '#5cb3d9', dark: '#174a66', accent: '#f5f2ea' }, skill: 0.955, lane: -0.48 },
-  { name: 'SARI', plate: 'SRI', palette: { main: '#8e44ad', light: '#bb6bd9', dark: '#55256b', accent: '#ffd23e' }, skill: 0.935, lane: 0.42 },
-  { name: 'RATU', plate: 'RTU', palette: { main: '#1fa97a', light: '#4fd1a0', dark: '#0f6b4c', accent: '#f5f2ea' }, skill: 0.918, lane: -0.15 },
-  { name: 'DIMAS', plate: 'DMS', palette: { main: '#e8e4da', light: '#ffffff', dark: '#9a958a', accent: '#e33e3e' }, skill: 0.90, lane: 0.62 },
-  { name: 'LALA', plate: 'LLA', palette: { main: '#e75480', light: '#ff96b3', dark: '#96304f', accent: '#2d1b4e' }, skill: 0.878, lane: -0.68 },
+  { name: 'BIMA', plate: 'BMA', palette: { main: '#1f7fc4', light: '#4db2ec', dark: '#0f4d78', accent: '#f5f2ea' }, skill: 0.955, lane: -0.48 },
+  { name: 'SARI', plate: 'SRI', palette: { main: '#9333c2', light: '#c05fe8', dark: '#571d75', accent: '#ffd23e' }, skill: 0.935, lane: 0.42 },
+  { name: 'RATU', plate: 'RTU', palette: { main: '#0fb57c', light: '#3fe0a6', dark: '#076e4a', accent: '#f5f2ea' }, skill: 0.918, lane: -0.15 },
+  { name: 'DIMAS', plate: 'DMS', palette: { main: '#f2ede2', light: '#ffffff', dark: '#a09a8d', accent: '#e33e3e' }, skill: 0.90, lane: 0.62 },
+  { name: 'LALA', plate: 'LLA', palette: { main: '#f43f7f', light: '#ff85ab', dark: '#9c2050', accent: '#2d1b4e' }, skill: 0.878, lane: -0.68 },
 ];
 
 export class Race {
@@ -271,8 +271,8 @@ export class Race {
       this.player.progress = -700;
       this.player.speed = MAX_SPEED * 0.06;
       this.rivals.forEach((rival, i) => {
-        rival.progress = this.player.progress + (i + 1) * CAR_LENGTH * 1.35;
-        rival.offset = i % 2 === 0 ? -0.42 : 0.42;
+        rival.progress = this.player.progress + (i + 1) * CAR_LENGTH * 1.02;
+        rival.offset = [-0.42, 0.42, -0.3, 0.3, 0][i];
         rival.speed = MAX_SPEED * 0.2;
       });
       this.showBanner('GO!', 60);
@@ -285,7 +285,7 @@ export class Race {
       this.player.lap = 2;
       this.player.lapStart = 7.6;
       this.player.bestLap = 7.4;
-      const curveGaps = [1.1, 3.6, -2.1, 6.4, -4.6];
+      const curveGaps = [0.9, 2.8, -1.8, 5.2, -3.8];
       this.rivals.forEach((rival, i) => {
         rival.progress = base + curveGaps[i] * CAR_LENGTH;
         rival.offset = [0.38, -0.5, 0.35, 0.6, -0.65][i];
